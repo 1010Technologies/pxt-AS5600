@@ -32,7 +32,7 @@ basic.forever(function () {
 })
 ```
 
-* **AS5600 count turns in the background**: reads the sensor 100 times a second so turns are never missed. Without it, read the total angle at least twice per half turn.
+* **AS5600 count turns in the background**: also reads the sensor 100 times a second whenever the program pauses, so turns are not missed when the total angle is read rarely. Without it, read the total angle at least twice per half turn. (*Total angle* and *turns* always read the sensor themselves when used.)
 * **AS5600 total angle (degrees)**: 360 after one turn, 720 after two, below 0 when turned back past the zero point.
 * **AS5600 turns**: whole turns from the zero point.
 * **AS5600 reset turns**: start counting again from 0.
@@ -66,6 +66,15 @@ basic.forever(function () {
 ## Names used
 
 The extension declares the global enums `AS5600Magnet` and `AS5600Direction` and the namespace `AS5600`; a program should not use those names for its own variables.
+
+## Zero point and taring
+
+**AS5600 set zero here** is the way to "tare": after it, *angle* and *total angle* are already measured from that position, so a program never subtracts a start angle from them.
+
+## Versions
+
+* v1.0.1: *total angle* and *turns* read the sensor every time they are used, also with background counting on (in v1.0.0 a program that never paused, such as one stepping a motor with *wait microseconds*, read the same total angle each time).
+* v1.0.0: first release.
 
 ## License
 

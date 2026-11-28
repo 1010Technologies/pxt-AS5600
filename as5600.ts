@@ -5,6 +5,13 @@
  * I2C Grove socket, SDA/SCL = P20/P19).
  *
  * MakerBit Studio / 1010 Technologies. MIT license.
+ *
+ * v1.0.1: "total angle" and "turns" read the sensor themselves every time
+ * they are used, also when turns are counted in the background. In v1.0.0,
+ * with background counting on, they came only from the background reader,
+ * which runs only when the program pauses -- a program that stepped a motor
+ * with "wait microseconds" (which does not pause) read the same total angle
+ * over and over.
  */
 
 enum AS5600Magnet {
@@ -118,10 +125,11 @@ namespace AS5600 {
     }
 
     /**
-     * Count whole turns in the background (it reads the sensor 100 times a
-     * second), so "total angle" and "turns" stay right even when the
-     * program is busy. Without it, the total angle is updated only when it
-     * is read, so it must be read at least twice per half turn.
+     * Count whole turns in the background as well (it reads the sensor 100
+     * times a second whenever the program pauses), so no turn is missed
+     * even when "total angle" is read rarely. Without it, "total angle" and
+     * "turns" must be read at least twice per half turn. Either way they
+     * read the sensor themselves each time they are used.
      */
     //% blockId=as5600_track_turns block="AS5600 count turns in the background"
     //% group="Turns" weight=80
@@ -143,7 +151,7 @@ namespace AS5600 {
     //% blockId=as5600_total_angle block="AS5600 total angle (degrees)"
     //% group="Turns" weight=75
     export function totalAngle(): number {
-        if (!tracking) updateTurns()
+        updateTurns()   // v1.0.1: always (was only without background counting)
         return totalSteps * 360 / 4096
     }
 
@@ -154,7 +162,7 @@ namespace AS5600 {
     //% blockId=as5600_turns block="AS5600 turns"
     //% group="Turns" weight=70
     export function turns(): number {
-        if (!tracking) updateTurns()
+        updateTurns()   // v1.0.1: always
         return Math.floor(totalSteps / 4096)
     }
 
@@ -166,7 +174,7 @@ namespace AS5600 {
     export function resetTurns(): void {
         lastRaw = -1
         totalSteps = 0
-        if (!tracking) updateTurns()
+        updateTurns()
     }
 
     /**
