@@ -1,0 +1,21 @@
+{
+    "name": "AS5600",
+    "version": "1.0.0",
+    "description": "AS5600 magnetic angle sensor (I2C): angle, zero point, direction, turn counting, magnet check and calibration",
+    "license": "MIT",
+    "dependencies": {
+        "core": "*"
+    },
+    "files": [
+        "README.md",
+        "as5600.ts"
+    ],
+    "testFiles": [
+        "test.ts"
+    ],
+    "public": true,
+    "supportedTargets": [
+        "microbit"
+    ],
+    "preferredEditor": "tsprj"
+}
