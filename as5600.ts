@@ -6,6 +6,9 @@
  *
  * MakerBit Studio / 1010 Technologies. MIT license.
  *
+ * v1.0.2: a help page for every block (docs/), an icon, and a documented
+ * test file, for MakeCode's extension approval. The blocks work as in v1.0.1.
+ *
  * v1.0.1: "total angle" and "turns" read the sensor themselves every time
  * they are used, also when turns are counted in the background. In v1.0.0,
  * with background counting on, they came only from the background reader,
@@ -86,6 +89,7 @@ namespace AS5600 {
      * the zero point and direction are applied.
      */
     //% blockId=as5600_raw_angle block="AS5600 raw angle (0-4095)"
+    //% help=github:AS5600/docs/raw-angle
     //% group="Angle" weight=100
     export function rawAngle(): number {
         return read16(REG_RAW_ANGLE) & 0x0FFF
@@ -96,6 +100,7 @@ namespace AS5600 {
      * measured from the zero point in the chosen direction.
      */
     //% blockId=as5600_angle block="AS5600 angle (degrees)"
+    //% help=github:AS5600/docs/angle
     //% group="Angle" weight=95
     export function angle(): number {
         return steps() * 360 / 4096
@@ -106,6 +111,7 @@ namespace AS5600 {
      * Kept only while the program runs; nothing is written to the chip.
      */
     //% blockId=as5600_set_zero block="AS5600 set zero here"
+    //% help=github:AS5600/docs/set-zero
     //% group="Angle" weight=90
     export function setZero(): void {
         zeroRaw = read16(REG_RAW_ANGLE) & 0x0FFF
@@ -118,6 +124,7 @@ namespace AS5600 {
      * chip side of the board). Clockwise is the chip's own direction.
      */
     //% blockId=as5600_set_direction block="AS5600 angle increases %direction"
+    //% help=github:AS5600/docs/set-direction
     //% group="Angle" weight=85
     export function setDirection(direction: AS5600Direction): void {
         reversed = direction == AS5600Direction.Counterclockwise
@@ -132,6 +139,7 @@ namespace AS5600 {
      * read the sensor themselves each time they are used.
      */
     //% blockId=as5600_track_turns block="AS5600 count turns in the background"
+    //% help=github:AS5600/docs/track-turns
     //% group="Turns" weight=80
     export function trackTurns(): void {
         if (tracking) return
@@ -149,6 +157,7 @@ namespace AS5600 {
      * 720 after two, and below 0 when turned back past the zero point.
      */
     //% blockId=as5600_total_angle block="AS5600 total angle (degrees)"
+    //% help=github:AS5600/docs/total-angle
     //% group="Turns" weight=75
     export function totalAngle(): number {
         updateTurns()   // v1.0.1: always (was only without background counting)
@@ -160,6 +169,7 @@ namespace AS5600 {
      * the other way).
      */
     //% blockId=as5600_turns block="AS5600 turns"
+    //% help=github:AS5600/docs/turns
     //% group="Turns" weight=70
     export function turns(): number {
         updateTurns()   // v1.0.1: always
@@ -170,6 +180,7 @@ namespace AS5600 {
      * Start counting turns again from 0, keeping the zero point.
      */
     //% blockId=as5600_reset_turns block="AS5600 reset turns"
+    //% help=github:AS5600/docs/reset-turns
     //% group="Turns" weight=65
     export function resetTurns(): void {
         lastRaw = -1
@@ -181,6 +192,7 @@ namespace AS5600 {
      * True when the chip sees a magnet (even if it is too weak or too strong).
      */
     //% blockId=as5600_magnet_detected block="AS5600 magnet detected"
+    //% help=github:AS5600/docs/magnet-detected
     //% group="Magnet" weight=60
     export function magnetDetected(): boolean {
         return (read8(REG_STATUS) & 0x20) != 0
@@ -191,6 +203,7 @@ namespace AS5600 {
      * too strong (too close).
      */
     //% blockId=as5600_magnet_is block="AS5600 magnet is %state"
+    //% help=github:AS5600/docs/magnet-is
     //% group="Magnet" weight=55
     export function magnetIs(state: AS5600Magnet): boolean {
         const s = read8(REG_STATUS)
@@ -206,6 +219,7 @@ namespace AS5600 {
      * magnet, high a weak one -- about the middle is best.
      */
     //% blockId=as5600_gain block="AS5600 magnet gain"
+    //% help=github:AS5600/docs/gain
     //% group="Magnet" weight=50 advanced=true
     export function gain(): number {
         return read8(REG_AGC)
@@ -215,6 +229,7 @@ namespace AS5600 {
      * The strength of the magnetic field the chip measures (0-4095).
      */
     //% blockId=as5600_magnitude block="AS5600 magnet strength"
+    //% help=github:AS5600/docs/magnitude
     //% group="Magnet" weight=45 advanced=true
     export function magnitude(): number {
         return read16(REG_MAGNITUDE) & 0x0FFF
@@ -224,6 +239,7 @@ namespace AS5600 {
      * Forget every calibration point.
      */
     //% blockId=as5600_cal_clear block="AS5600 clear calibration"
+    //% help=github:AS5600/docs/clear-calibration
     //% group="Calibration" weight=40
     export function clearCalibration(): void {
         calSensor = []
@@ -237,6 +253,7 @@ namespace AS5600 {
      * @param trueAngle the real angle in degrees, eg: 90
      */
     //% blockId=as5600_cal_add block="AS5600 add calibration point: true angle is %trueAngle"
+    //% help=github:AS5600/docs/add-calibration-point
     //% group="Calibration" weight=35
     export function addCalibrationPoint(trueAngle: number): void {
         const a = angle()
@@ -250,6 +267,7 @@ namespace AS5600 {
      * The number of calibration points recorded.
      */
     //% blockId=as5600_cal_count block="AS5600 calibration points"
+    //% help=github:AS5600/docs/calibration-points
     //% group="Calibration" weight=30 advanced=true
     export function calibrationPoints(): number {
         return calSensor.length
@@ -261,6 +279,7 @@ namespace AS5600 {
      * With fewer than 2 points it is the same as "angle".
      */
     //% blockId=as5600_corrected_angle block="AS5600 corrected angle (degrees)"
+    //% help=github:AS5600/docs/corrected-angle
     //% group="Calibration" weight=25
     export function correctedAngle(): number {
         const a = angle()

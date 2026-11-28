@@ -1,6 +1,6 @@
 {
     "name": "AS5600",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "AS5600 magnetic angle sensor (I2C): angle, zero point, direction, turn counting, magnet check and calibration",
     "license": "MIT",
     "dependencies": {
@@ -8,7 +8,23 @@
     },
     "files": [
         "README.md",
-        "as5600.ts"
+        "as5600.ts",
+        "docs/raw-angle.md",
+        "docs/angle.md",
+        "docs/set-zero.md",
+        "docs/set-direction.md",
+        "docs/track-turns.md",
+        "docs/total-angle.md",
+        "docs/turns.md",
+        "docs/reset-turns.md",
+        "docs/magnet-detected.md",
+        "docs/magnet-is.md",
+        "docs/gain.md",
+        "docs/magnitude.md",
+        "docs/clear-calibration.md",
+        "docs/add-calibration-point.md",
+        "docs/calibration-points.md",
+        "docs/corrected-angle.md"
     ],
     "testFiles": [
         "test.ts"

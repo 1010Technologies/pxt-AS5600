@@ -2,6 +2,15 @@
 
 MakeCode extension for the **AS5600** 12-bit magnetic angle sensor (I2C address 0x36). It reads the angle of a diametric magnet held over the chip: 0 to 360 degrees, 4096 steps per turn. It also counts whole turns, checks the magnet, and can correct the angle with your own calibration points.
 
+## The part
+
+The AS5600 is made by ams OSRAM and sold on small breakout boards, for example:
+
+* Adafruit AS5600 Magnetic Angle Sensor (STEMMA QT): https://learn.adafruit.com/adafruit-as5600-magnetic-angle-sensor
+* Seeed Grove 12-bit Magnetic Rotary Position Sensor (AS5600): https://wiki.seeedstudio.com/Grove-12-bit-Magnetic-Rotary-Position-Sensor-AS5600/
+
+It works with the BBC micro:bit on its own or on a MakerBit+R (https://makerbit.com).
+
 ## Wiring
 
 The AS5600 uses I2C. On the **MakerBit+R**, plug it into the **I2C Grove socket** (SDA/SCL = P20/P19). On a plain micro:bit, connect SDA to P20, SCL to P19, VCC to 3.3 V and GND to GND. Place the magnet 0.5 to 3 mm above the chip, centered.
@@ -73,6 +82,7 @@ The extension declares the global enums `AS5600Magnet` and `AS5600Direction` and
 
 ## Versions
 
+* v1.0.2: a help page for every block (right-click a block, then Help), an icon, and a documented test file. The blocks work as in v1.0.1.
 * v1.0.1: *total angle* and *turns* read the sensor every time they are used, also with background counting on (in v1.0.0 a program that never paused, such as one stepping a motor with *wait microseconds*, read the same total angle each time).
 * v1.0.0: first release.
 
